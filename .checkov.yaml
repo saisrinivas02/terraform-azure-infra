@@ -1,0 +1,10 @@
+# Checks intentionally skipped for this learning/demo setup.
+# Each one is a conscious trade-off, not an oversight.
+skip-check:
+  - CKV_AZURE_13   # App Service auth: this is a public demo API
+  - CKV_AZURE_17   # Client certificates (mTLS): not needed for a public API
+  - CKV_AZURE_88   # Azure Files mount: app is stateless
+  - CKV_AZURE_211  # Production-grade plan: dev uses B1 to save cost
+  - CKV_AZURE_212  # Min instances for failover: cost trade-off for a demo
+  - CKV_AZURE_222  # Public network access: the API is meant to be public
+  - CKV_AZURE_225  # Zone redundancy: cost trade-off for a demo
