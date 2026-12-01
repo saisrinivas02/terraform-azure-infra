@@ -27,6 +27,21 @@ resource "azurerm_linux_web_app" "this" {
     http2_enabled       = true
     health_check_path   = "/health"
 
+    # Recycle the app automatically if it starts throwing lots of 5xx errors
+    auto_heal_setting {
+      action {
+        action_type                    = "Recycle"
+        minimum_process_execution_time = "00:01:00"
+      }
+      trigger {
+        status_code {
+          status_code_range = "500-599"
+          count             = 10
+          interval          = "00:05:00"
+        }
+      }
+    }
+
     application_stack {
       docker_image_name   = var.container_image
       docker_registry_url = "https://ghcr.io"
